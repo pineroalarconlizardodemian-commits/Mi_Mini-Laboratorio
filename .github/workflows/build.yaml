@@ -22,8 +22,11 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Aceptar todas las licencias del SDK
+        run: yes | sdkmanager --licenses > /dev/null
+
       - name: Instalar NDK
-        run: echo "y" | sdkmanager "ndk;26.1.10909125"
+        run: yes | sdkmanager "ndk;26.1.10909125"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v3
